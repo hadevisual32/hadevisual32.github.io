@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Katalog 35 template video PowerPoint (HD Feed & HD Story) siap edit untuk jasa undangan digital dan konten kreator." />
+  <meta property="og:title" content="Hade Visual — Katalog Template & Kelas Visual (Update 2026)" />
+  <meta property="og:description" content="25 HD Feed (1:1) + 10 HD Story (9:16) PowerPoint, akses sekali bayar, siap pakai." />
+  <meta property="og:type" content="website" />
   <title>Hade Visual — Katalog Template & Kelas Visual (Update 2026)</title>
   <style>
     :root {
@@ -20,8 +24,6 @@
       --accent-soft: rgba(242, 152, 38, 0.14);
       --border: rgba(242, 152, 38, 0.24);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --ok: #22c55e;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -92,7 +94,7 @@
     .sec-head h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); margin-bottom: 6px; }
     .sec-head p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Horizontal Carousel (Hasil / Testimoni) */
+    /* Horizontal Carousel */
     .h-scroll {
       display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px;
       scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -128,7 +130,7 @@
     .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
     .chip {
       padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle); cursor: pointer;
     }
     .chip.active { background: var(--accent-soft); color: var(--accent-bright); border-color: var(--border); }
 
@@ -138,7 +140,9 @@
       background: var(--surface); border: 1px solid var(--border-subtle);
       border-radius: 13px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
     }
+    .cat-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .cat-code { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
+    .cat-ratio { font-size: 0.68rem; color: var(--muted); background: var(--surface-2); padding: 2px 6px; border-radius: 5px; }
     .cat-title { font-size: 0.9rem; font-weight: 700; }
     .cat-link {
       margin-top: auto; display: inline-flex; justify-content: center; padding: 7px 10px;
@@ -156,7 +160,7 @@
     summary { font-weight: 700; font-size: 0.94rem; cursor: pointer; list-style: none; }
     details p { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
 
-    /* Sticky Bottom Bar (Mobile & Desktop) */
+    /* Sticky Bottom Bar */
     .sticky-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
       background: rgba(15, 21, 30, 0.94); backdrop-filter: blur(12px);
@@ -183,7 +187,7 @@
     <a class="brand" href="#">✦ Hade<span>Visual</span></a>
     <div class="nav-actions">
       <a class="btn-mini" href="#katalog">Lihat Katalog</a>
-      <a class="btn-mini" id="topBuyBtn" href="#offer">Gabung</a>
+      <a class="btn-mini" id="topBuyBtn" href="#" target="_blank" rel="noopener noreferrer">Gabung</a>
     </div>
   </header>
 
@@ -305,7 +309,7 @@
         </details>
         <details>
           <summary>Bagaimana cara pembayaran &amp; kirim file?</summary>
-          <p>Pembayaran dilakukan lewat halaman checkout resmi (bukan QRIS mentah di halaman publik). Link folder Google Drive dikirim setelah transaksi terverifikasi.</p>
+          <p>Klik tombol Gabung untuk terhubung ke admin WhatsApp/checkout resmi. Link folder Google Drive dikirim setelah pembayaran terverifikasi.</p>
         </details>
         <details>
           <summary>Apakah ada masa kedaluwarsa?</summary>
@@ -328,7 +332,6 @@
   </div>
 
   <script>
-    // Ganti dengan URL checkout Lynk.id / Mayar / WhatsApp Bisnis milik Anda sendiri
     const CHECKOUT_CONFIG = {
       url: "https://wa.me/6281280087210?text=Halo%20Hade%20Visual%2C%20saya%20tertarik%20akses%20katalog%20template."
     };
@@ -349,20 +352,24 @@
     const ITEMS = [
       ...FEED_VIDS.map((vid, i) => ({
         type: "feed",
+        ratio: "1:1",
         code: `FEED ${String(i + 1).padStart(2, "0")}`,
         title: `HD FEED ${String(i + 1).padStart(2, "0")}`,
         url: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_&index=${i + 1}`
       })),
       ...STORY_VIDS.map((vid, i) => ({
         type: "story",
+        ratio: "9:16",
         code: `STORY ${String(i + 1).padStart(2, "0")}`,
         title: `HD STORY ${String(i + 1).padStart(2, "0")}`,
         url: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK&index=${i + 1}`
       }))
     ];
 
-    document.getElementById("mainCheckoutBtn").href = CHECKOUT_CONFIG.url;
-    document.getElementById("stickyCheckoutBtn").href = CHECKOUT_CONFIG.url;
+    ["topBuyBtn", "mainCheckoutBtn", "stickyCheckoutBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = CHECKOUT_CONFIG.url;
+    });
 
     const grid = document.getElementById("catalogGrid");
     const chips = document.querySelectorAll(".chip");
@@ -371,7 +378,10 @@
       const list = ITEMS.filter((it) => filter === "all" || it.type === filter);
       grid.innerHTML = list.map((it) => `
         <div class="cat-card">
-          <div class="cat-code">${it.code}</div>
+          <div class="cat-meta">
+            <span class="cat-code">${it.code}</span>
+            <span class="cat-ratio">${it.ratio}</span>
+          </div>
           <div class="cat-title">${it.title}</div>
           <a class="cat-link" href="${it.url}" target="_blank" rel="noopener noreferrer">Tonton Preview →</a>
         </div>
