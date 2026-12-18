@@ -3,109 +3,286 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hade Visual | Portofolio & Profil</title>
+  <title>Hade Visual — Portofolio Arsip</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
+      --bg: #0f141d;
+      --surface: #171f2c;
+      --surface-2: #222d3f;
+      --text: #f3f6fa;
+      --muted: #9aa6b8;
+      --accent: #f29826;
+      --accent-soft: rgba(242, 152, 38, 0.14);
+      --border: rgba(255, 255, 255, 0.09);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header / Navigasi */
     header {
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 20, 29, 0.85); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
+    nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--text); }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: 0.5px;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 88px 0 64px;
-      text-align: center;
-    }
-
+    .hero { padding: 64px 0 36px; }
     .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.2;
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600;
       margin-bottom: 16px;
     }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 2.85rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 680px; margin-bottom: 24px; }
 
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 32px;
-      font-size: 1.05rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      display: inline-block;
-      padding: 12px 24
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px;
+      border-radius: 9px; font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #141414; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+    section { padding: 44px 0; }
+    .section-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section-top h2 { font-size: 1.45rem; }
+    .section-top p { color: var(--muted); font-size: 0.92rem; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(242, 152, 38, 0.45); font-weight: 600; }
+    .search {
+      margin-left: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; font-size: 0.88rem; min-width: 210px;
+    }
+
+    .grid-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
+    .grid-story { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .thumb {
+      position: relative; aspect-ratio: 1 / 1; background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .card.story .thumb { aspect-ratio: 9 / 14; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb .fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 12px; text-align: center;
+      color: var(--muted); font-size: 0.82rem; background: var(--surface-2);
+    }
+    .thumb.is-broken img { display: none; }
+    .thumb.is-broken .fallback { display: flex; }
+
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .title { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.4px; }
+    .links { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-link {
+      font-size: 0.78rem; font-weight: 600; text-decoration: none; padding: 5px 9px;
+      border-radius: 7px; border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
+    }
+    .mini-link.yt { border-color: rgba(242, 152, 38, 0.35); color: var(--accent); }
+    .mini-link.drive.is-pending { opacity: 0.65; }
+
+    .note-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; color: var(--muted); font-size: 0.92rem;
+    }
+    .note-box code { color: var(--accent); }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .search { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#">Hade<span>Visual</span></a>
+        <div class="nav-links">
+          <a href="#arsip">Arsip Template</a>
+          <a href="#drive-setup">Update Drive</a>
+          <a href="mailto:hadevisual32@gmail.com">Kontak</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Portofolio Arsip • PowerPoint Template</span>
+      <h1>Koleksi Template Undangan &amp; Konten Visual</h1>
+      <p>
+        Versi portofolio yang diperbarui dari arsip Hade Visual. Pratinjau video mengarah ke playlist
+        YouTube, sedangkan tautan berkas siap dihubungkan ke folder Google Drive.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#arsip">Jelajahi Arsip</a>
+        <a class="btn btn-secondary" id="masterDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener">Folder Utama Drive</a>
+      </div>
+    </section>
+
+    <section id="arsip">
+      <div class="section-top">
+        <div>
+          <h2>Katalog Preview</h2>
+          <p>Gunakan tab untuk beralih antara Feed (25 item) dan Story (10 item).</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="tab-btn active" data-tab="all">Semua (35)</button>
+        <button class="tab-btn" data-tab="feed">HD Feed (25)</button>
+        <button class="tab-btn" data-tab="story">HD Story (10)</button>
+        <input class="search" id="searchInput" type="search" placeholder="Cari HD FEED 01 / STORY 05..." />
+      </div>
+
+      <div class="grid-feed" id="catalogGrid"></div>
+    </section>
+
+    <section id="drive-setup">
+      <div class="note-box">
+        <strong>Panduan menyambungkan link Google Drive:</strong>
+        Edit objek <code>DRIVE_LINKS</code> di bagian <code>&lt;script&gt;</code> bawah file ini. Isi <code>master</code>
+        untuk folder utama, lalu isi kode <code>FEED-01</code> dst. jika tiap template punya link file sendiri.
+        Jika gambar WordPress lama tidak tampil, thumbnail otomatis memakai fallback rapi tanpa merusak tata letak.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Hade Visual • GitHub Pages</div>
+  </footer>
+
+  <script>
+    // Ganti nilai di bawah ini setelah file/folder di Google Drive siap
+    const DRIVE_LINKS = {
+      master: "https://drive.google.com",
+      items: {
+        // Contoh: "FEED-01": "https://drive.google.com/file/d/ID_FILE/view?usp=sharing",
+      }
+    };
+
+    const WP_BASE = "https://www.hadevisual.com/wp-content/uploads/2021/04/";
+    const PLAYLIST_FEED = "https://www.youtube.com/playlist?list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_";
+    const PLAYLIST_STORY = "https://www.youtube.com/playlist?list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK";
+
+    const FEED_IDS = [
+      "qEn4rhQrwG4", "ZuVG2DMrAZg", "kvA2gbcQDtQ", "NGhXOnDf8SU", "SfQcEqsxeoY",
+      "7ldQAFb3LIY", "0G3pv1Q-IEA", "BSRo1_2yJx4", "7QG3dDE1V7M", "QryXeJ9Bwqg",
+      "SpAQZp89xlY", "hxBEU1WePME", "MAKOX4lQWIo", "gYfp-fmdYSM", "1-ceVKdRRv8",
+      "-tPFGPxF2HI", "dyUUvxtg0Ic", "l7kKG9j5IPA", "lSX_JjLBjRY", "tjyS1XuFzag",
+      "CiEKi_F8cpw", "Yn0WKQBj6jM", "DRxG4MLhEMs", "Wn40YNSRHtE", "vs9fFh-p1EA"
+    ];
+
+    const STORY_IDS = [
+      "dUf3JZZhKgw", "dfQgoVcQwxY", "fof-krbhPiw", "ZgFa6SEN_Z8", "EYx16ySH2UA",
+      "PEBSKRBZygU", "RfqCWLzcFTc", "x2Ji4JSLARM", "hi6Xanr5ils", "sCP5gvN3fzk"
+    ];
+
+    const ITEMS = [
+      ...FEED_IDS.map((vid, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        const pad3 = String(i + 1).padStart(3, "0");
+        const imgName = i === 6 ? `IG-FEED-${pad3}-scaled.jpg` : `IG-FEED-${pad3}.jpg`;
+        return {
+          key: `FEED-${num}`,
+          type: "feed",
+          label: `HD FEED ${num}`,
+          img: `${WP_BASE}${imgName}`,
+          video: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_&index=${i + 1}`,
+          playlist: PLAYLIST_FEED
+        };
+      }),
+      ...STORY_IDS.map((vid, i) => {
+        const num = String(i + 1).padStart(2, "0");
+        const pad3 = String(i + 1).padStart(3, "0");
+        return {
+          key: `STORY-${num}`,
+          type: "story",
+          label: `HD STORY ${num}`,
+          img: `${WP_BASE}IG-STORY-${pad3}.jpg`,
+          video: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK&index=${i + 1}`,
+          playlist: PLAYLIST_STORY
+        };
+      })
+    ];
+
+    const masterBtn = document.getElementById("masterDriveBtn");
+    if (masterBtn) masterBtn.href = DRIVE_LINKS.master;
+
+    const grid = document.getElementById("catalogGrid");
+    const searchInput = document.getElementById("searchInput");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    let activeTab = "all";
+    let searchTerm = "";
+
+    function render() {
+      const filtered = ITEMS.filter((item) => {
+        const matchesTab = activeTab === "all" || item.type === activeTab;
+        const matchesQuery = item.label.toLowerCase().includes(searchTerm.toLowerCase());
+        return matchesTab && matchesQuery;
+      });
+
+      grid.className = activeTab === "story" ? "grid-story" : "grid-feed";
+      grid.innerHTML = filtered.map((item) => {
+        const driveUrl = DRIVE_LINKS.items[item.key] || DRIVE_LINKS.master;
+        const hasSpecificDrive = Boolean(DRIVE_LINKS.items[item.key]);
+        return `
+          <article class="card ${item.type}">
+            <div class="thumb">
+              <img src="${item.img}" alt="${item.label}" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
+              <div class="fallback">
+                <strong>${item.label}</strong>
+                <span>Preview gambar arsip</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="title">${item.label}</div>
+              <div class="links">
+                <a class="mini-link yt" href="${item.video}" target="_blank" rel="noopener">Video</a>
+                <a class="mini-link drive ${hasSpecificDrive ? "" : "is-pending"}" href="${driveUrl}" target="_blank" rel="noopener">Drive</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
