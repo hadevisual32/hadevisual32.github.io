@@ -3,286 +3,601 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hade Visual — Portofolio Arsip</title>
+  <title>Hade Visual — Portal Akses & Katalog</title>
   <style>
     :root {
-      --bg: #0f141d;
-      --surface: #171f2c;
-      --surface-2: #222d3f;
-      --text: #f3f6fa;
-      --muted: #9aa6b8;
+      --bg: #0b0f17;
+      --bg-grad: radial-gradient(circle at 20% 0%, rgba(242, 152, 38, 0.14), transparent 45%),
+                 radial-gradient(circle at 85% 15%, rgba(242, 152, 38, 0.08), transparent 40%),
+                 #0b0f17;
+      --surface: #121923;
+      --surface-2: #192230;
+      --drawer-bg: #0f151e;
+      --text: #f5f7fa;
+      --muted: #9aa7b8;
       --accent: #f29826;
-      --accent-soft: rgba(242, 152, 38, 0.14);
-      --border: rgba(255, 255, 255, 0.09);
+      --accent-bright: #ffb045;
+      --accent-ink: #14110b;
+      --accent-soft: rgba(242, 152, 38, 0.15);
+      --border: rgba(242, 152, 38, 0.2);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --done: #22c55e;
+      --sidebar-w: 330px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    html, body { height: 100%; }
+    body { background: var(--bg-grad); color: var(--text); line-height: 1.55; }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 20, 29, 0.85); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      height: 60px; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(11, 15, 23, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
     }
-    nav { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-    .brand { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 20px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
-    .nav-links a:hover { color: var(--text); }
-
-    .hero { padding: 64px 0 36px; }
-    .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
-      background: var(--accent-soft); color: var(--accent); font-size: 0.8rem; font-weight: 600;
-      margin-bottom: 16px;
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent-bright);
+      border: 1px solid var(--border); font-weight: 600; font-size: 0.88rem; cursor: pointer;
     }
-    h1 { font-size: clamp(1.9rem, 4.5vw, 2.85rem); line-height: 1.15; margin-bottom: 14px; }
-    .hero p { color: var(--muted); max-width: 680px; margin-bottom: 24px; }
+    .brand-wrap { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
+    .brand-dot { color: var(--accent); font-size: 1rem; }
+    .brand-name { font-weight: 700; font-size: 1rem; }
+    .brand-sub { color: var(--muted); font-size: 0.8rem; }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px;
-      border-radius: 9px; font-weight: 600; font-size: 0.9rem; text-decoration: none;
-      border: 1px solid transparent; cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #141414; }
-    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--muted); flex-shrink: 0; }
+    .progress-bar { width: 84px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
 
-    section { padding: 44px 0; }
-    .section-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .section-top h2 { font-size: 1.45rem; }
-    .section-top p { color: var(--muted); font-size: 0.92rem; }
+    /* Layout */
+    .shell { display: flex; min-height: calc(100vh - 60px); }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; }
-    .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+    /* Drawer / Sidebar */
+    .backdrop {
+      display: none; position: fixed; inset: 0; z-index: 45;
+      background: rgba(0, 0, 0, 0.65);
     }
-    .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(242, 152, 38, 0.45); font-weight: 600; }
-    .search {
-      margin-left: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; border-radius: 9px; font-size: 0.88rem; min-width: 210px;
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      width: min(var(--sidebar-w), 92vw);
+      background: var(--drawer-bg); border-right: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column;
+      transform: translateX(-100%); transition: transform 0.22s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      height: 60px; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .drawer-head h2 { font-size: 1rem; font-weight: 700; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
+      font-size: 1.1rem; cursor: pointer;
+    }
+    .drawer-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+
+    .nav-item {
+      width: 100%; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 11px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    }
+    .nav-item:hover, .nav-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .pill-wajib {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 2px 7px; border-radius: 999px;
+      color: var(--accent-bright); border: 1px solid var(--border); background: rgba(242, 152, 38, 0.12);
+    }
+    .pill-open {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      color: var(--accent-bright); border: 1px solid var(--accent); background: rgba(242, 152, 38, 0.18);
     }
 
-    .grid-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
-    .grid-story { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+    .group-label {
+      margin: 8px 4px 2px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase;
+    }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
+    .acc { border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface); overflow: hidden; }
+    .acc.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(242, 152, 38, 0.25); }
+    .acc-trigger {
+      width: 100%; padding: 11px 13px; background: transparent; color: var(--text);
+      border: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; text-align: left;
     }
-    .thumb {
-      position: relative; aspect-ratio: 1 / 1; background: var(--surface-2);
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    .acc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .acc-num {
+      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      background: var(--accent); color: var(--accent-ink);
     }
-    .card.story .thumb { aspect-ratio: 9 / 14; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb .fallback {
-      position: absolute; inset: 0; display: none; flex-direction: column;
-      align-items: center; justify-content: center; padding: 12px; text-align: center;
-      color: var(--muted); font-size: 0.82rem; background: var(--surface-2);
-    }
-    .thumb.is-broken img { display: none; }
-    .thumb.is-broken .fallback { display: flex; }
+    .acc-title { font-size: 0.88rem; font-weight: 600; }
+    .acc-meta { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+    .acc-list { display: none; border-top: 1px solid var(--border-subtle); padding: 4px 0; }
+    .acc.open .acc-list { display: block; }
 
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .title { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.4px; }
-    .links { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
-    .mini-link {
-      font-size: 0.78rem; font-weight: 600; text-decoration: none; padding: 5px 9px;
-      border-radius: 7px; border: 1px solid var(--border); color: var(--text); background: var(--surface-2);
+    .lesson-row {
+      width: 100%; padding: 9px 13px; background: transparent; color: var(--text);
+      border: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.86rem; text-align: left; cursor: pointer;
     }
-    .mini-link.yt { border-color: rgba(242, 152, 38, 0.35); color: var(--accent); }
-    .mini-link.drive.is-pending { opacity: 0.65; }
-
-    .note-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; color: var(--muted); font-size: 0.92rem;
+    .lesson-row:hover { background: rgba(255, 255, 255, 0.04); }
+    .lesson-row.active { background: var(--accent-soft); color: var(--accent-bright); font-weight: 600; }
+    .lesson-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lesson-idx { color: var(--accent); font-weight: 700; font-size: 0.78rem; width: 22px; flex-shrink: 0; }
+    .check-dot {
+      width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0;
+      border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: 0.7rem;
     }
-    .note-box code { color: var(--accent); }
+    .lesson-row.done .check-dot { border-color: var(--done); background: var(--done); color: #052e16; }
 
-    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.86rem; }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .search { margin-left: 0; width: 100%; }
+    /* Main Content */
+    .main { flex: 1; min-width: 0; padding: 24px 18px 64px; }
+    .content { max-width: 780px; margin: 0 auto; }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: none; border: 0; color: var(--muted); font-size: 0.88rem;
+      cursor: pointer; margin-bottom: 14px;
+    }
+    .back-link:hover { color: var(--accent-bright); }
+
+    .kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    h1 { font-size: clamp(1.65rem, 3.6vw, 2.35rem); line-height: 1.15; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border);
+    }
+
+    /* Segmented toggle (Versi HP / Versi PC) */
+    .segmented {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      padding: 6px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+    .seg-btn {
+      padding: 11px 14px; border-radius: 12px; border: 0;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+    /* Player Frame */
+    .player-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+    .player-box {
+      width: 100%; border-radius: 18px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+    }
+    .player-box.portrait { max-width: 380px; aspect-ratio: 9 / 16; }
+    .player-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .block { margin-bottom: 18px; }
+    .block h3 { font-size: 1rem; margin-bottom: 6px; }
+    .block p { color: var(--muted); font-size: 0.94rem; }
+
+    .copy-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .copy-box code { color: var(--accent-bright); font-size: 0.85rem; word-break: break-all; }
+    .copy-btn {
+      padding: 7px 13px; border-radius: 8px; border: 0;
+      background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.82rem; cursor: pointer; flex-shrink: 0;
+    }
+
+    .helper-bar {
+      width: 100%; padding: 14px 18px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer;
+      margin: 18px 0 22px;
+    }
+    .helper-bar:hover { border-color: var(--accent); }
+
+    .footer-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      padding-top: 18px; border-top: 1px solid var(--border-subtle);
+    }
+    .btn-done {
+      padding: 13px 16px; border-radius: 14px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
+      font-weight: 700; font-size: 0.94rem; cursor: pointer;
+    }
+    .btn-done.is-done { border-color: var(--done); color: #86efac; background: rgba(34, 197, 94, 0.12); }
+    .btn-next {
+      padding: 13px 16px; border-radius: 14px; border: 0;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 700; font-size: 0.94rem; cursor: pointer;
+    }
+
+    /* Desktop persistent sidebar */
+    @media (min-width: 960px) {
+      .backdrop { display: none !important; }
+      .menu-btn, .close-btn { display: none; }
+      .drawer {
+        position: sticky; top: 60px; height: calc(100vh - 60px);
+        transform: none; flex-shrink: 0; width: var(--sidebar-w);
+      }
+      .main { padding: 32px 36px 72px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <nav>
-        <a class="brand" href="#">Hade<span>Visual</span></a>
-        <div class="nav-links">
-          <a href="#arsip">Arsip Template</a>
-          <a href="#drive-setup">Update Drive</a>
-          <a href="mailto:hadevisual32@gmail.com">Kontak</a>
-        </div>
-      </nav>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="openDrawerBtn" type="button" aria-label="Buka menu">☰ Menu</button>
+      <div class="brand-wrap">
+        <span class="brand-dot">✦</span>
+        <span class="brand-name">Hade Visual</span>
+        <span class="brand-sub">kelas arsip</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progressText">0/35</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="badge">Portofolio Arsip • PowerPoint Template</span>
-      <h1>Koleksi Template Undangan &amp; Konten Visual</h1>
-      <p>
-        Versi portofolio yang diperbarui dari arsip Hade Visual. Pratinjau video mengarah ke playlist
-        YouTube, sedangkan tautan berkas siap dihubungkan ke folder Google Drive.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#arsip">Jelajahi Arsip</a>
-        <a class="btn btn-secondary" id="masterDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener">Folder Utama Drive</a>
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="shell">
+    <aside class="drawer" id="drawer" aria-label="Pilih materi">
+      <div class="drawer-head">
+        <h2>Pilih materi</h2>
+        <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Tutup menu">✕</button>
       </div>
-    </section>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
 
-    <section id="arsip">
-      <div class="section-top">
-        <div>
-          <h2>Katalog Preview</h2>
-          <p>Gunakan tab untuk beralih antara Feed (25 item) dan Story (10 item).</p>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button class="tab-btn active" data-tab="all">Semua (35)</button>
-        <button class="tab-btn" data-tab="feed">HD Feed (25)</button>
-        <button class="tab-btn" data-tab="story">HD Story (10)</button>
-        <input class="search" id="searchInput" type="search" placeholder="Cari HD FEED 01 / STORY 05..." />
-      </div>
-
-      <div class="grid-feed" id="catalogGrid"></div>
-    </section>
-
-    <section id="drive-setup">
-      <div class="note-box">
-        <strong>Panduan menyambungkan link Google Drive:</strong>
-        Edit objek <code>DRIVE_LINKS</code> di bagian <code>&lt;script&gt;</code> bawah file ini. Isi <code>master</code>
-        untuk folder utama, lalu isi kode <code>FEED-01</code> dst. jika tiap template punya link file sendiri.
-        Jika gambar WordPress lama tidak tampil, thumbnail otomatis memakai fallback rapi tanpa merusak tata letak.
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">© 2026 Hade Visual • GitHub Pages</div>
-  </footer>
+    <main class="main">
+      <div class="content" id="contentArea"></div>
+    </main>
+  </div>
 
   <script>
-    // Ganti nilai di bawah ini setelah file/folder di Google Drive siap
-    const DRIVE_LINKS = {
-      master: "https://drive.google.com",
+    // Isi tautan Google Drive (400GB) Anda di sini setelah folder/file siap
+    const DRIVE_CONFIG = {
+      masterFolder: "https://drive.google.com",
       items: {
-        // Contoh: "FEED-01": "https://drive.google.com/file/d/ID_FILE/view?usp=sharing",
+        // Contoh: "FEED-01": "https://drive.google.com/file/d/ID/view?usp=sharing"
       }
     };
 
-    const WP_BASE = "https://www.hadevisual.com/wp-content/uploads/2021/04/";
-    const PLAYLIST_FEED = "https://www.youtube.com/playlist?list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_";
-    const PLAYLIST_STORY = "https://www.youtube.com/playlist?list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK";
-
-    const FEED_IDS = [
-      "qEn4rhQrwG4", "ZuVG2DMrAZg", "kvA2gbcQDtQ", "NGhXOnDf8SU", "SfQcEqsxeoY",
-      "7ldQAFb3LIY", "0G3pv1Q-IEA", "BSRo1_2yJx4", "7QG3dDE1V7M", "QryXeJ9Bwqg",
-      "SpAQZp89xlY", "hxBEU1WePME", "MAKOX4lQWIo", "gYfp-fmdYSM", "1-ceVKdRRv8",
-      "-tPFGPxF2HI", "dyUUvxtg0Ic", "l7kKG9j5IPA", "lSX_JjLBjRY", "tjyS1XuFzag",
-      "CiEKi_F8cpw", "Yn0WKQBj6jM", "DRxG4MLhEMs", "Wn40YNSRHtE", "vs9fFh-p1EA"
+    const FEED_VIDS = [
+      "qEn4rhQrwG4","ZuVG2DMrAZg","kvA2gbcQDtQ","NGhXOnDf8SU","SfQcEqsxeoY",
+      "7ldQAFb3LIY","0G3pv1Q-IEA","BSRo1_2yJx4","7QG3dDE1V7M","QryXeJ9Bwqg",
+      "SpAQZp89xlY","hxBEU1WePME","MAKOX4lQWIo","gYfp-fmdYSM","1-ceVKdRRv8",
+      "-tPFGPxF2HI","dyUUvxtg0Ic","l7kKG9j5IPA","lSX_JjLBjRY","tjyS1XuFzag",
+      "CiEKi_F8cpw","Yn0WKQBj6jM","DRxG4MLhEMs","Wn40YNSRHtE","vs9fFh-p1EA"
     ];
 
-    const STORY_IDS = [
-      "dUf3JZZhKgw", "dfQgoVcQwxY", "fof-krbhPiw", "ZgFa6SEN_Z8", "EYx16ySH2UA",
-      "PEBSKRBZygU", "RfqCWLzcFTc", "x2Ji4JSLARM", "hi6Xanr5ils", "sCP5gvN3fzk"
+    const STORY_VIDS = [
+      "dUf3JZZhKgw","dfQgoVcQwxY","fof-krbhPiw","ZgFa6SEN_Z8","EYx16ySH2UA",
+      "PEBSKRBZygU","RfqCWLzcFTc","x2Ji4JSLARM","hi6Xanr5ils","sCP5gvN3fzk"
     ];
 
-    const ITEMS = [
-      ...FEED_IDS.map((vid, i) => {
-        const num = String(i + 1).padStart(2, "0");
-        const pad3 = String(i + 1).padStart(3, "0");
-        const imgName = i === 6 ? `IG-FEED-${pad3}-scaled.jpg` : `IG-FEED-${pad3}.jpg`;
-        return {
-          key: `FEED-${num}`,
-          type: "feed",
-          label: `HD FEED ${num}`,
-          img: `${WP_BASE}${imgName}`,
-          video: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_&index=${i + 1}`,
-          playlist: PLAYLIST_FEED
-        };
-      }),
-      ...STORY_IDS.map((vid, i) => {
-        const num = String(i + 1).padStart(2, "0");
-        const pad3 = String(i + 1).padStart(3, "0");
-        return {
-          key: `STORY-${num}`,
-          type: "story",
-          label: `HD STORY ${num}`,
-          img: `${WP_BASE}IG-STORY-${pad3}.jpg`,
-          video: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK&index=${i + 1}`,
-          playlist: PLAYLIST_STORY
-        };
-      })
-    ];
+    const feedLessons = FEED_VIDS.map((vid, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      const key = `FEED-${n}`;
+      return {
+        id: key,
+        code: n,
+        title: `HD FEED ${n}`,
+        groupLabel: "Materi Utama — HD Feed",
+        subtitle: "Template undangan & konten feed PowerPoint (arsip Hade Visual)",
+        tags: ["PowerPoint", "Feed 1:1", "YouTube Preview"],
+        videoId: vid,
+        driveUrl: DRIVE_CONFIG.items[key] || DRIVE_CONFIG.masterFolder
+      };
+    });
 
-    const masterBtn = document.getElementById("masterDriveBtn");
-    if (masterBtn) masterBtn.href = DRIVE_LINKS.master;
+    const storyLessons = STORY_VIDS.map((vid, i) => {
+      const n = String(i + 1).padStart(2, "0");
+      const key = `STORY-${n}`;
+      return {
+        id: key,
+        code: n,
+        title: `HD STORY ${n}`,
+        groupLabel: "Trend Visual — HD Story",
+        subtitle: "Template vertikal story PowerPoint (arsip Hade Visual)",
+        tags: ["PowerPoint", "Story 9:16", "YouTube Preview"],
+        videoId: vid,
+        driveUrl: DRIVE_CONFIG.items[key] || DRIVE_CONFIG.masterFolder
+      };
+    });
 
-    const grid = document.getElementById("catalogGrid");
-    const searchInput = document.getElementById("searchInput");
-    const tabButtons = document.querySelectorAll(".tab-btn");
+    const ALL_LESSONS = [...feedLessons, ...storyLessons];
+    const STORAGE_KEY = "hadevisual_portal_done_v1";
+    const doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
 
-    let activeTab = "all";
-    let searchTerm = "";
+    let viewMode = "access"; // "access" | "lesson"
+    let deviceTab = "hp"; // "hp" | "pc"
+    let activeLessonId = ALL_LESSONS[0].id;
 
-    function render() {
-      const filtered = ITEMS.filter((item) => {
-        const matchesTab = activeTab === "all" || item.type === activeTab;
-        const matchesQuery = item.label.toLowerCase().includes(searchTerm.toLowerCase());
-        return matchesTab && matchesQuery;
-      });
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    const drawerBody = document.getElementById("drawerBody");
+    const contentArea = document.getElementById("contentArea");
 
-      grid.className = activeTab === "story" ? "grid-story" : "grid-feed";
-      grid.innerHTML = filtered.map((item) => {
-        const driveUrl = DRIVE_LINKS.items[item.key] || DRIVE_LINKS.master;
-        const hasSpecificDrive = Boolean(DRIVE_LINKS.items[item.key]);
-        return `
-          <article class="card ${item.type}">
-            <div class="thumb">
-              <img src="${item.img}" alt="${item.label}" loading="lazy" onerror="this.parentElement.classList.add('is-broken')" />
-              <div class="fallback">
-                <strong>${item.label}</strong>
-                <span>Preview gambar arsip</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="title">${item.label}</div>
-              <div class="links">
-                <a class="mini-link yt" href="${item.video}" target="_blank" rel="noopener">Video</a>
-                <a class="mini-link drive ${hasSpecificDrive ? "" : "is-pending"}" href="${driveUrl}" target="_blank" rel="noopener">Drive</a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function openDrawer() {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
     }
 
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        render();
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = doneSet.size;
+      const total = ALL_LESSONS.length;
+      document.getElementById("progressText").textContent = `${count}/${total}`;
+      document.getElementById("progressFill").style.width = `${(count / total) * 100}%`;
+    }
+
+    function buildAccordion(num, title, items, options = {}) {
+      const doneInGroup = items.filter((x) => doneSet.has(x.id)).length;
+      const isOpen = options.defaultOpen || items.some((x) => x.id === activeLessonId && viewMode === "lesson");
+
+      const wrap = document.createElement("div");
+      wrap.className = `acc ${isOpen ? "open" : ""} ${options.highlight ? "highlight" : ""}`;
+
+      const trig = document.createElement("button");
+      trig.type = "button";
+      trig.className = "acc-trigger";
+      trig.innerHTML = `
+        <span class="acc-left">
+          <span class="acc-num">${num}</span>
+          <span class="acc-title">${title}</span>
+        </span>
+        <span class="acc-meta">
+          ${options.badge ? `<span class="pill-open">${options.badge}</span>` : ""}
+          <span>${doneInGroup}/${items.length}</span>
+          <span>⌄</span>
+        </span>
+      `;
+      trig.addEventListener("click", () => wrap.classList.toggle("open"));
+
+      const list = document.createElement("div");
+      list.className = "acc-list";
+
+      items.forEach((item) => {
+        const row = document.createElement("button");
+        row.type = "button";
+        const isDone = doneSet.has(item.id);
+        const isActive = viewMode === "lesson" && activeLessonId === item.id;
+        row.className = `lesson-row ${isDone ? "done" : ""} ${isActive ? "active" : ""}`;
+        row.innerHTML = `
+          <span class="lesson-left">
+            <span class="lesson-idx">${item.code}</span>
+            <span>${item.title}</span>
+          </span>
+          <span class="check-dot">${isDone ? "✓" : ""}</span>
+        `;
+        row.addEventListener("click", () => {
+          viewMode = "lesson";
+          activeLessonId = item.id;
+          renderAll();
+          closeDrawer();
+        });
+        list.appendChild(row);
       });
-    });
 
-    searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value.trim();
-      render();
-    });
+      wrap.append(trig, list);
+      return wrap;
+    }
 
-    render();
+    function renderDrawer() {
+      drawerBody.innerHTML = "";
+
+      const topMenus = [
+        { label: "🏠 Beranda", mode: "access", pill: "" },
+        { label: "▶ Cara Akses Template", mode: "access", pill: "WAJIB" },
+        { label: "📩 Request Tools Disini", url: "mailto:hadevisual32@gmail.com?subject=Request%20Tools%20Hade%20Visual", pill: "" },
+        { label: "👥 Cuan Bareng (Affiliate)", url: DRIVE_CONFIG.masterFolder, pill: "" },
+        { label: "🛠 Solusi Dari Kendala kamu", mode: "access", pill: "" },
+        { label: "🔍 Bingung pilih materi?", id: "FEED-01", pill: "" }
+      ];
+
+      topMenus.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `nav-item ${m.mode === viewMode && !m.id ? "active" : ""}`;
+        btn.innerHTML = `<span>${m.label}</span>${m.pill ? `<span class="pill-wajib">${m.pill}</span>` : ""}`;
+        btn.addEventListener("click", () => {
+          if (m.url) {
+            window.open(m.url, "_blank", "noopener");
+          } else if (m.id) {
+            viewMode = "lesson";
+            activeLessonId = m.id;
+          } else {
+            viewMode = m.mode;
+          }
+          renderAll();
+          closeDrawer();
+        });
+        drawerBody.appendChild(btn);
+      });
+
+      drawerBody.appendChild(buildAccordion("1", "Materi Utama — HD Feed", feedLessons, { defaultOpen: true }));
+
+      const motionBox = document.createElement("div");
+      motionBox.className = "acc highlight";
+      motionBox.innerHTML = `
+        <button type="button" class="acc-trigger" onclick="window.open('${DRIVE_CONFIG.masterFolder}','_blank','noopener')">
+          <span class="acc-left">
+            <span class="acc-num">🎬</span>
+            <span class="acc-title">Folder Drive Utama</span>
+          </span>
+          <span class="acc-meta"><span class="pill-open">SUDAH DIBUKA</span><span>›</span></span>
+        </button>
+      `;
+      drawerBody.appendChild(motionBox);
+
+      drawerBody.appendChild(buildAccordion("2", "Trend Visual — HD Story", storyLessons));
+
+      const bonusLabel = document.createElement("div");
+      bonusLabel.className = "group-label";
+      bonusLabel.textContent = "Materi Bonus & Panduan";
+      drawerBody.appendChild(bonusLabel);
+
+      drawerBody.appendChild(buildAccordion("3", "Cara Cuan Produk Digital", feedLessons.slice(0, 5)));
+      drawerBody.appendChild(buildAccordion("4", "Alternatif Generate Video", storyLessons.slice(0, 4)));
+    }
+
+    function renderAccessView() {
+      const embedUrl = deviceTab === "hp"
+        ? `https://www.youtube.com/embed/videoseries?list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK`
+        : `https://www.youtube.com/embed/videoseries?list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_`;
+
+      contentArea.innerHTML = `
+        <button class="back-link" type="button" id="toFirstLesson">‹ Mulai Materi 01</button>
+        <div class="kicker">Panduan</div>
+        <h1>Cara Akses Arsip Hade Visual</h1>
+        <p class="subtitle">Pilih sesuai perangkat yang Anda pakai. Pratinjau memakai playlist YouTube dan berkas utama terhubung ke Google Drive.</p>
+
+        <div class="segmented">
+          <button type="button" class="seg-btn ${deviceTab === "hp" ? "active" : ""}" data-dev="hp">📱 Versi HP</button>
+          <button type="button" class="seg-btn ${deviceTab === "pc" ? "active" : ""}" data-dev="pc">💻 Versi PC</button>
+        </div>
+
+        <div class="player-wrap">
+          <div class="player-box ${deviceTab === "hp" ? "portrait" : ""}">
+            <iframe src="${embedUrl}" title="Preview Hade Visual" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3>Cara pakai berikutnya</h3>
+          <p>Pilih materi di menu kiri, cek pratinjau videonya, lalu buka folder Google Drive untuk mengunduh file PowerPoint.</p>
+        </div>
+
+        <div class="block">
+          <h3>Link folder utama Google Drive</h3>
+          <p>Salin tautan di bawah ini setelah Anda menaruh seluruh paket template di penyimpanan 400 GB.</p>
+          <div class="copy-box">
+            <code id="driveCode">${DRIVE_CONFIG.masterFolder}</code>
+            <button type="button" class="copy-btn" id="copyDriveBtn">Salin</button>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="btn-done" id="openDriveBtn">Buka Google Drive</button>
+          <button type="button" class="btn-next" id="startCatalogBtn">Lanjut ke HD FEED 01 ›</button>
+        </div>
+      `;
+
+      contentArea.querySelectorAll(".seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          deviceTab = b.dataset.dev;
+          renderAccessView();
+        });
+      });
+
+      document.getElementById("copyDriveBtn").addEventListener("click", (e) => {
+        navigator.clipboard?.writeText(DRIVE_CONFIG.masterFolder);
+        e.target.textContent = "Tersalin";
+        setTimeout(() => (e.target.textContent = "Salin"), 1400);
+      });
+
+      document.getElementById("openDriveBtn").addEventListener("click", () => {
+        window.open(DRIVE_CONFIG.masterFolder, "_blank", "noopener");
+      });
+
+      const goLesson = () => {
+        viewMode = "lesson";
+        activeLessonId = ALL_LESSONS[0].id;
+        renderAll();
+      };
+      document.getElementById("toFirstLesson").addEventListener("click", goLesson);
+      document.getElementById("startCatalogBtn").addEventListener("click", goLesson);
+    }
+
+    function renderLessonView() {
+      const idx = ALL_LESSONS.findIndex((x) => x.id === activeLessonId);
+      const item = ALL_LESSONS[idx] || ALL_LESSONS[0];
+      const isDone = doneSet.has(item.id);
+      const nextItem = ALL_LESSONS[(idx + 1) % ALL_LESSONS.length];
+
+      contentArea.innerHTML = `
+        <button class="back-link" type="button" id="backAccessBtn">‹ ${item.groupLabel}</button>
+        <div class="kicker">Materi ${idx + 1} / ${ALL_LESSONS.length}</div>
+        <h1>${item.title}</h1>
+        <p class="subtitle">${item.subtitle}</p>
+
+        <div class="chips">
+          ${item.tags.map((t) => `<span class="chip">${t}</span>`).join("")}
+        </div>
+
+        <div class="player-wrap">
+          <div class="player-box">
+            <iframe src="https://www.youtube.com/embed/${item.videoId}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <button type="button" class="helper-bar" id="openItemDrive">Buka Berkas ${item.title} di Google Drive ↗</button>
+
+        <div class="footer-actions">
+          <button type="button" class="btn-done ${isDone ? "is-done" : ""}" id="toggleDoneBtn">
+            ${isDone ? "✓ Selesai" : "Tandai selesai"}
+          </button>
+          <button type="button" class="btn-next" id="nextLessonBtn">Lanjut ›</button>
+        </div>
+      `;
+
+      document.getElementById("backAccessBtn").addEventListener("click", () => {
+        viewMode = "access";
+        renderAll();
+      });
+
+      document.getElementById("openItemDrive").addEventListener("click", () => {
+        window.open(item.driveUrl, "_blank", "noopener");
+      });
+
+      document.getElementById("toggleDoneBtn").addEventListener("click", () => {
+        if (doneSet.has(item.id)) doneSet.delete(item.id);
+        else doneSet.add(item.id);
+        saveDone();
+        renderAll();
+      });
+
+      document.getElementById("nextLessonBtn").addEventListener("click", () => {
+        activeLessonId = nextItem.id;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function renderAll() {
+      updateProgress();
+      renderDrawer();
+      if (viewMode === "access") renderAccessView();
+      else renderLessonView();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
