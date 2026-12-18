@@ -3,277 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hade Visual — Portal Akses & Katalog</title>
+  <title>Hade Visual — Katalog Template & Kelas Visual (Update 2026)</title>
   <style>
     :root {
       --bg: #0b0f17;
-      --bg-grad: radial-gradient(circle at 20% 0%, rgba(242, 152, 38, 0.14), transparent 45%),
-                 radial-gradient(circle at 85% 15%, rgba(242, 152, 38, 0.08), transparent 40%),
+      --bg-glow: radial-gradient(circle at 18% 0%, rgba(242, 152, 38, 0.16), transparent 42%),
+                 radial-gradient(circle at 88% 12%, rgba(242, 152, 38, 0.08), transparent 36%),
                  #0b0f17;
       --surface: #121923;
       --surface-2: #192230;
-      --drawer-bg: #0f151e;
       --text: #f5f7fa;
       --muted: #9aa7b8;
       --accent: #f29826;
       --accent-bright: #ffb045;
       --accent-ink: #14110b;
-      --accent-soft: rgba(242, 152, 38, 0.15);
-      --border: rgba(242, 152, 38, 0.2);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --done: #22c55e;
-      --sidebar-w: 330px;
+      --accent-soft: rgba(242, 152, 38, 0.14);
+      --border: rgba(242, 152, 38, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --ok: #22c55e;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html, body { height: 100%; }
-    body { background: var(--bg-grad); color: var(--text); line-height: 1.55; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-glow); color: var(--text); line-height: 1.55; padding-bottom: 84px; }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 18px; }
 
     /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 40;
       height: 60px; padding: 0 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between;
       background: rgba(11, 15, 23, 0.88); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .menu-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 13px; border-radius: 10px;
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-mini {
+      padding: 7px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
       background: var(--accent-soft); color: var(--accent-bright);
-      border: 1px solid var(--border); font-weight: 600; font-size: 0.88rem; cursor: pointer;
-    }
-    .brand-wrap { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
-    .brand-dot { color: var(--accent); font-size: 1rem; }
-    .brand-name { font-weight: 700; font-size: 1rem; }
-    .brand-sub { color: var(--muted); font-size: 0.8rem; }
-
-    .progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--muted); flex-shrink: 0; }
-    .progress-bar { width: 84px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
-
-    /* Layout */
-    .shell { display: flex; min-height: calc(100vh - 60px); }
-
-    /* Drawer / Sidebar */
-    .backdrop {
-      display: none; position: fixed; inset: 0; z-index: 45;
-      background: rgba(0, 0, 0, 0.65);
-    }
-    .backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
-      width: min(var(--sidebar-w), 92vw);
-      background: var(--drawer-bg); border-right: 1px solid var(--border-subtle);
-      display: flex; flex-direction: column;
-      transform: translateX(-100%); transition: transform 0.22s ease;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      height: 60px; padding: 0 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .drawer-head h2 { font-size: 1rem; font-weight: 700; }
-    .close-btn {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
-      font-size: 1.1rem; cursor: pointer;
-    }
-    .drawer-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-
-    .nav-item {
-      width: 100%; text-align: left;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 13px; border-radius: 11px;
-      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
-      font-size: 0.9rem; font-weight: 500; cursor: pointer;
-    }
-    .nav-item:hover, .nav-item.active { border-color: var(--accent); background: var(--accent-soft); }
-    .pill-wajib {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.5px;
-      padding: 2px 7px; border-radius: 999px;
-      color: var(--accent-bright); border: 1px solid var(--border); background: rgba(242, 152, 38, 0.12);
-    }
-    .pill-open {
-      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
-      color: var(--accent-bright); border: 1px solid var(--accent); background: rgba(242, 152, 38, 0.18);
     }
 
-    .group-label {
-      margin: 8px 4px 2px; font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase;
+    /* Hero */
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .update-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      color: var(--accent-bright); background: var(--accent-soft); border: 1px solid var(--border);
+      margin-bottom: 16px;
     }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.12; margin-bottom: 14px; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { color: var(--muted); max-width: 660px; margin: 0 auto 24px; font-size: 1rem; }
 
-    .acc { border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--surface); overflow: hidden; }
-    .acc.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(242, 152, 38, 0.25); }
-    .acc-trigger {
-      width: 100%; padding: 11px 13px; background: transparent; color: var(--text);
-      border: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      cursor: pointer; text-align: left;
+    /* Offer Card */
+    .offer-card {
+      max-width: 540px; margin: 0 auto 28px;
+      background: linear-gradient(180deg, #161f2c 0%, #101620 100%);
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      text-align: left; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    .acc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .acc-num {
-      width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
-      background: var(--accent); color: var(--accent-ink);
+    .offer-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .offer-label { font-size: 0.78rem; font-weight: 700; color: var(--accent-bright); text-transform: uppercase; letter-spacing: 0.08em; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .price-now { font-size: 2rem; font-weight: 900; color: var(--text); }
+    .price-old { font-size: 1rem; color: var(--muted); text-decoration: line-through; }
+    .save-tag { font-size: 0.74rem; font-weight: 800; background: rgba(34, 197, 94, 0.16); color: #86efac; padding: 3px 8px; border-radius: 6px; }
+    .offer-list { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; font-size: 0.9rem; color: #dbe3ee; }
+    .offer-list li::before { content: "✓ "; color: var(--accent); font-weight: 900; }
+
+    .cta-stack { display: grid; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 18px; border-radius: 13px;
+      font-size: 0.96rem; font-weight: 800; text-decoration: none; border: 0; cursor: pointer;
     }
-    .acc-title { font-size: 0.88rem; font-weight: 600; }
-    .acc-meta { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
-    .acc-list { display: none; border-top: 1px solid var(--border-subtle); padding: 4px 0; }
-    .acc.open .acc-list { display: block; }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-bright); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-subtle); }
 
-    .lesson-row {
-      width: 100%; padding: 9px 13px; background: transparent; color: var(--text);
-      border: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-size: 0.86rem; text-align: left; cursor: pointer;
+    /* Sections */
+    section { padding: 38px 0; }
+    .sec-head { text-align: center; margin-bottom: 22px; }
+    .sec-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+    .sec-head h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Horizontal Carousel (Hasil / Testimoni) */
+    .h-scroll {
+      display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     }
-    .lesson-row:hover { background: rgba(255, 255, 255, 0.04); }
-    .lesson-row.active { background: var(--accent-soft); color: var(--accent-bright); font-weight: 600; }
-    .lesson-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .lesson-idx { color: var(--accent); font-weight: 700; font-size: 0.78rem; width: 22px; flex-shrink: 0; }
-    .check-dot {
-      width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0;
-      border: 1.5px solid var(--muted); display: grid; place-items: center; font-size: 0.7rem;
-    }
-    .lesson-row.done .check-dot { border-color: var(--done); background: var(--done); color: #052e16; }
-
-    /* Main Content */
-    .main { flex: 1; min-width: 0; padding: 24px 18px 64px; }
-    .content { max-width: 780px; margin: 0 auto; }
-
-    .back-link {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: none; border: 0; color: var(--muted); font-size: 0.88rem;
-      cursor: pointer; margin-bottom: 14px;
-    }
-    .back-link:hover { color: var(--accent-bright); }
-
-    .kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
-    h1 { font-size: clamp(1.65rem, 3.6vw, 2.35rem); line-height: 1.15; margin-bottom: 8px; }
-    .subtitle { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      background: var(--accent-soft); color: var(--accent-bright); border: 1px solid var(--border);
-    }
-
-    /* Segmented toggle (Versi HP / Versi PC) */
-    .segmented {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      padding: 6px; border-radius: 16px;
+    .h-card {
+      flex: 0 0 270px; scroll-snap-align: start;
       background: var(--surface); border: 1px solid var(--border-subtle);
-      margin-bottom: 22px;
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
-    .seg-btn {
-      padding: 11px 14px; border-radius: 12px; border: 0;
-      background: transparent; color: var(--muted); font-weight: 700; font-size: 0.92rem; cursor: pointer;
+    .h-card strong { font-size: 0.95rem; }
+    .h-card p { font-size: 0.86rem; color: var(--muted); }
+    .thumb-16x9 {
+      aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--border-subtle);
     }
-    .seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .thumb-16x9 iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-    /* Player Frame */
-    .player-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
-    .player-box {
-      width: 100%; border-radius: 18px; overflow: hidden;
-      background: var(--surface); border: 1px solid var(--border);
-      aspect-ratio: 16 / 9;
+    /* Checklist Box */
+    .check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .check-item {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 16px; display: flex; gap: 12px; align-items: flex-start;
     }
-    .player-box.portrait { max-width: 380px; aspect-ratio: 9 / 16; }
-    .player-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .check-badge {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent); font-weight: 900;
+      display: grid; place-items: center; font-size: 0.82rem;
+    }
+    .check-item h3 { font-size: 0.95rem; margin-bottom: 3px; }
+    .check-item p { font-size: 0.85rem; color: var(--muted); }
 
-    .block { margin-bottom: 18px; }
-    .block h3 { font-size: 1rem; margin-bottom: 6px; }
-    .block p { color: var(--muted); font-size: 0.94rem; }
+    /* Module Chips */
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
+    }
+    .chip.active { background: var(--accent-soft); color: var(--accent-bright); border-color: var(--border); }
 
-    .copy-box {
-      margin-top: 10px; padding: 12px 14px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--border);
+    /* Catalog Grid */
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .cat-card {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 13px; padding: 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .cat-code { font-size: 0.72rem; font-weight: 800; color: var(--accent); }
+    .cat-title { font-size: 0.9rem; font-weight: 700; }
+    .cat-link {
+      margin-top: auto; display: inline-flex; justify-content: center; padding: 7px 10px;
+      border-radius: 8px; background: var(--surface-2); color: var(--text);
+      font-size: 0.78rem; font-weight: 700; text-decoration: none; border: 1px solid var(--border-subtle);
+    }
+    .cat-link:hover { border-color: var(--accent); color: var(--accent-bright); }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; max-width: 720px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 13px; padding: 14px 16px;
+    }
+    summary { font-weight: 700; font-size: 0.94rem; cursor: pointer; list-style: none; }
+    details p { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+
+    /* Sticky Bottom Bar (Mobile & Desktop) */
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: rgba(15, 21, 30, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .sticky-inner {
+      max-width: 980px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .copy-box code { color: var(--accent-bright); font-size: 0.85rem; word-break: break-all; }
-    .copy-btn {
-      padding: 7px 13px; border-radius: 8px; border: 0;
-      background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.82rem; cursor: pointer; flex-shrink: 0;
-    }
-
-    .helper-bar {
-      width: 100%; padding: 14px 18px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--border-subtle);
-      color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer;
-      margin: 18px 0 22px;
-    }
-    .helper-bar:hover { border-color: var(--accent); }
-
-    .footer-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      padding-top: 18px; border-top: 1px solid var(--border-subtle);
-    }
-    .btn-done {
-      padding: 13px 16px; border-radius: 14px;
-      background: var(--surface); color: var(--text); border: 1px solid var(--border-subtle);
-      font-weight: 700; font-size: 0.94rem; cursor: pointer;
-    }
-    .btn-done.is-done { border-color: var(--done); color: #86efac; background: rgba(34, 197, 94, 0.12); }
-    .btn-next {
-      padding: 13px 16px; border-radius: 14px; border: 0;
+    .sticky-price strong { display: block; font-size: 1.05rem; color: var(--text); line-height: 1.1; }
+    .sticky-price span { font-size: 0.74rem; color: var(--muted); }
+    .sticky-btn {
+      padding: 11px 22px; border-radius: 12px; border: 0;
       background: var(--accent); color: var(--accent-ink);
-      font-weight: 700; font-size: 0.94rem; cursor: pointer;
+      font-weight: 900; font-size: 0.9rem; cursor: pointer; text-decoration: none; flex-shrink: 0;
     }
 
-    /* Desktop persistent sidebar */
-    @media (min-width: 960px) {
-      .backdrop { display: none !important; }
-      .menu-btn, .close-btn { display: none; }
-      .drawer {
-        position: sticky; top: 60px; height: calc(100vh - 60px);
-        transform: none; flex-shrink: 0; width: var(--sidebar-w);
-      }
-      .main { padding: 32px 36px 72px; }
-    }
+    footer { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 28px 0 10px; border-top: 1px solid var(--border-subtle); margin-top: 24px; }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-left">
-      <button class="menu-btn" id="openDrawerBtn" type="button" aria-label="Buka menu">☰ Menu</button>
-      <div class="brand-wrap">
-        <span class="brand-dot">✦</span>
-        <span class="brand-name">Hade Visual</span>
-        <span class="brand-sub">kelas arsip</span>
-      </div>
-    </div>
-    <div class="progress-wrap">
-      <span id="progressText">0/35</span>
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <a class="brand" href="#">✦ Hade<span>Visual</span></a>
+    <div class="nav-actions">
+      <a class="btn-mini" href="#katalog">Lihat Katalog</a>
+      <a class="btn-mini" id="topBuyBtn" href="#offer">Gabung</a>
     </div>
   </header>
 
-  <div class="backdrop" id="backdrop"></div>
+  <main class="container">
+    <section class="hero">
+      <div class="update-pill">● Update Desember 2026 • Akses Sekali Bayar</div>
+      <h1>Katalog Template &amp; <em>Kelas Visual</em> Siap Pakai</h1>
+      <p class="hero-sub">
+        Koleksi 35 template video PowerPoint (HD Feed &amp; HD Story), panduan akses HP/PC, serta bonus
+        aset yang tertata rapi untuk kebutuhan konten dan jasa undangan digital.
+      </p>
 
-  <div class="shell">
-    <aside class="drawer" id="drawer" aria-label="Pilih materi">
-      <div class="drawer-head">
-        <h2>Pilih materi</h2>
-        <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Tutup menu">✕</button>
+      <div class="offer-card" id="offer">
+        <div class="offer-top">
+          <span class="offer-label">Paket Lengkap Hade Visual</span>
+          <span class="save-tag">Hemat 50%</span>
+        </div>
+        <div class="price-row">
+          <span class="price-now">Rp 127.000</span>
+          <span class="price-old">Rp 250.000</span>
+        </div>
+        <ul class="offer-list">
+          <li>25 Template Video HD Feed PowerPoint (1:1)</li>
+          <li>10 Template Video HD Story PowerPoint (9:16)</li>
+          <li>Bonus Template Spesial &amp; Aset Font Pilihan</li>
+          <li>Panduan Akses Cepat (Versi HP &amp; PC) + Grup Support</li>
+        </ul>
+        <div class="cta-stack">
+          <a class="btn btn-primary" id="mainCheckoutBtn" href="#" target="_blank" rel="noopener noreferrer">Gabung Sekarang →</a>
+          <a class="btn btn-ghost" href="#hasil">Lihat Contoh Hasil</a>
+        </div>
       </div>
-      <div class="drawer-body" id="drawerBody"></div>
-    </aside>
+    </section>
 
-    <main class="main">
-      <div class="content" id="contentArea"></div>
-    </main>
+    <section id="hasil">
+      <div class="sec-head">
+        <div class="sec-kicker">Contoh Hasil</div>
+        <h2>Preview Video Langsung</h2>
+        <p>Geser ke samping untuk melihat beberapa contoh dari arsip Hade Visual.</p>
+      </div>
+      <div class="h-scroll">
+        <div class="h-card">
+          <div class="thumb-16x9">
+            <iframe src="https://www.youtube.com/embed/qEn4rhQrwG4" title="HD FEED 01" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <strong>HD FEED 01</strong>
+          <p>Format persegi 1:1 untuk feed Instagram dan katalog jasa.</p>
+        </div>
+        <div class="h-card">
+          <div class="thumb-16x9">
+            <iframe src="https://www.youtube.com/embed/ZuVG2DMrAZg" title="HD FEED 02" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <strong>HD FEED 02</strong>
+          <p>Edit teks &amp; foto langsung di PowerPoint tanpa software berat.</p>
+        </div>
+        <div class="h-card">
+          <div class="thumb-16x9">
+            <iframe src="https://www.youtube.com/embed/dUf3JZZhKgw" title="HD STORY 01" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <strong>HD STORY 01</strong>
+          <p>Format vertikal 9:16 siap export untuk Story &amp; Reels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cocok">
+      <div class="sec-head">
+        <div class="sec-kicker">Untuk Siapa</div>
+        <h2>Cocok Buat Kamu Yang...</h2>
+      </div>
+      <div class="check-grid">
+        <div class="check-item">
+          <div class="check-badge">✓</div>
+          <div>
+            <h3>Pemula tanpa ribet</h3>
+            <p>Semua template diedit cukup pakai PowerPoint, tinggal ganti data &amp; foto.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">✓</div>
+          <div>
+            <h3>Pebisnis jasa undangan</h3>
+            <p>Punya katalog 35 variasi siap tawarkan ke klien setiap hari.</p>
+          </div>
+        </div>
+        <div class="check-item">
+          <div class="check-badge">✓</div>
+          <div>
+            <h3>Kreator &amp; tim konten</h3>
+            <p>Hemat waktu produksi dengan alur file rapi di Google Drive.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="katalog">
+      <div class="sec-head">
+        <div class="sec-kicker">Isi Katalog</div>
+        <h2>35 Template Siap Preview</h2>
+        <p>Pilih kategori di bawah untuk melihat seluruh daftar video preview.</p>
+      </div>
+      <div class="chips">
+        <button class="chip active" type="button" data-filter="all">Semua (35)</button>
+        <button class="chip" type="button" data-filter="feed">HD Feed (25)</button>
+        <button class="chip" type="button" data-filter="story">HD Story (10)</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2>Pertanyaan Umum</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Apakah perlu aplikasi khusus?</summary>
+          <p>Cukup pakai Microsoft PowerPoint (minimal versi 2013) untuk memilih, mengedit, dan export video.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara pembayaran &amp; kirim file?</summary>
+          <p>Pembayaran dilakukan lewat halaman checkout resmi (bukan QRIS mentah di halaman publik). Link folder Google Drive dikirim setelah transaksi terverifikasi.</p>
+        </details>
+        <details>
+          <summary>Apakah ada masa kedaluwarsa?</summary>
+          <p>Tidak ada. Sekali gabung, akses arsip template dapat dipakai selamanya.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>© 2026 Hade Visual • GitHub Pages</footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-price">
+        <strong>Rp 127.000</strong>
+        <span>Akses lengkap • 35 template</span>
+      </div>
+      <a class="sticky-btn" id="stickyCheckoutBtn" href="#" target="_blank" rel="noopener noreferrer">GABUNG SEKARANG</a>
+    </div>
   </div>
 
   <script>
-    // Isi tautan Google Drive (400GB) Anda di sini setelah folder/file siap
-    const DRIVE_CONFIG = {
-      masterFolder: "https://drive.google.com",
-      items: {
-        // Contoh: "FEED-01": "https://drive.google.com/file/d/ID/view?usp=sharing"
-      }
+    // Ganti dengan URL checkout Lynk.id / Mayar / WhatsApp Bisnis milik Anda sendiri
+    const CHECKOUT_CONFIG = {
+      url: "https://wa.me/6281280087210?text=Halo%20Hade%20Visual%2C%20saya%20tertarik%20akses%20katalog%20template."
     };
 
     const FEED_VIDS = [
@@ -289,315 +346,47 @@
       "PEBSKRBZygU","RfqCWLzcFTc","x2Ji4JSLARM","hi6Xanr5ils","sCP5gvN3fzk"
     ];
 
-    const feedLessons = FEED_VIDS.map((vid, i) => {
-      const n = String(i + 1).padStart(2, "0");
-      const key = `FEED-${n}`;
-      return {
-        id: key,
-        code: n,
-        title: `HD FEED ${n}`,
-        groupLabel: "Materi Utama — HD Feed",
-        subtitle: "Template undangan & konten feed PowerPoint (arsip Hade Visual)",
-        tags: ["PowerPoint", "Feed 1:1", "YouTube Preview"],
-        videoId: vid,
-        driveUrl: DRIVE_CONFIG.items[key] || DRIVE_CONFIG.masterFolder
-      };
+    const ITEMS = [
+      ...FEED_VIDS.map((vid, i) => ({
+        type: "feed",
+        code: `FEED ${String(i + 1).padStart(2, "0")}`,
+        title: `HD FEED ${String(i + 1).padStart(2, "0")}`,
+        url: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_&index=${i + 1}`
+      })),
+      ...STORY_VIDS.map((vid, i) => ({
+        type: "story",
+        code: `STORY ${String(i + 1).padStart(2, "0")}`,
+        title: `HD STORY ${String(i + 1).padStart(2, "0")}`,
+        url: `https://www.youtube.com/watch?v=${vid}&list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK&index=${i + 1}`
+      }))
+    ];
+
+    document.getElementById("mainCheckoutBtn").href = CHECKOUT_CONFIG.url;
+    document.getElementById("stickyCheckoutBtn").href = CHECKOUT_CONFIG.url;
+
+    const grid = document.getElementById("catalogGrid");
+    const chips = document.querySelectorAll(".chip");
+
+    function renderCatalog(filter) {
+      const list = ITEMS.filter((it) => filter === "all" || it.type === filter);
+      grid.innerHTML = list.map((it) => `
+        <div class="cat-card">
+          <div class="cat-code">${it.code}</div>
+          <div class="cat-title">${it.title}</div>
+          <a class="cat-link" href="${it.url}" target="_blank" rel="noopener noreferrer">Tonton Preview →</a>
+        </div>
+      `).join("");
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        renderCatalog(btn.dataset.filter);
+      });
     });
 
-    const storyLessons = STORY_VIDS.map((vid, i) => {
-      const n = String(i + 1).padStart(2, "0");
-      const key = `STORY-${n}`;
-      return {
-        id: key,
-        code: n,
-        title: `HD STORY ${n}`,
-        groupLabel: "Trend Visual — HD Story",
-        subtitle: "Template vertikal story PowerPoint (arsip Hade Visual)",
-        tags: ["PowerPoint", "Story 9:16", "YouTube Preview"],
-        videoId: vid,
-        driveUrl: DRIVE_CONFIG.items[key] || DRIVE_CONFIG.masterFolder
-      };
-    });
-
-    const ALL_LESSONS = [...feedLessons, ...storyLessons];
-    const STORAGE_KEY = "hadevisual_portal_done_v1";
-    const doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-
-    let viewMode = "access"; // "access" | "lesson"
-    let deviceTab = "hp"; // "hp" | "pc"
-    let activeLessonId = ALL_LESSONS[0].id;
-
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("backdrop");
-    const drawerBody = document.getElementById("drawerBody");
-    const contentArea = document.getElementById("contentArea");
-
-    function openDrawer() {
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
-    }
-    function closeDrawer() {
-      drawer.classList.remove("open");
-      backdrop.classList.remove("open");
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
-
-    function saveDone() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
-      updateProgress();
-    }
-
-    function updateProgress() {
-      const count = doneSet.size;
-      const total = ALL_LESSONS.length;
-      document.getElementById("progressText").textContent = `${count}/${total}`;
-      document.getElementById("progressFill").style.width = `${(count / total) * 100}%`;
-    }
-
-    function buildAccordion(num, title, items, options = {}) {
-      const doneInGroup = items.filter((x) => doneSet.has(x.id)).length;
-      const isOpen = options.defaultOpen || items.some((x) => x.id === activeLessonId && viewMode === "lesson");
-
-      const wrap = document.createElement("div");
-      wrap.className = `acc ${isOpen ? "open" : ""} ${options.highlight ? "highlight" : ""}`;
-
-      const trig = document.createElement("button");
-      trig.type = "button";
-      trig.className = "acc-trigger";
-      trig.innerHTML = `
-        <span class="acc-left">
-          <span class="acc-num">${num}</span>
-          <span class="acc-title">${title}</span>
-        </span>
-        <span class="acc-meta">
-          ${options.badge ? `<span class="pill-open">${options.badge}</span>` : ""}
-          <span>${doneInGroup}/${items.length}</span>
-          <span>⌄</span>
-        </span>
-      `;
-      trig.addEventListener("click", () => wrap.classList.toggle("open"));
-
-      const list = document.createElement("div");
-      list.className = "acc-list";
-
-      items.forEach((item) => {
-        const row = document.createElement("button");
-        row.type = "button";
-        const isDone = doneSet.has(item.id);
-        const isActive = viewMode === "lesson" && activeLessonId === item.id;
-        row.className = `lesson-row ${isDone ? "done" : ""} ${isActive ? "active" : ""}`;
-        row.innerHTML = `
-          <span class="lesson-left">
-            <span class="lesson-idx">${item.code}</span>
-            <span>${item.title}</span>
-          </span>
-          <span class="check-dot">${isDone ? "✓" : ""}</span>
-        `;
-        row.addEventListener("click", () => {
-          viewMode = "lesson";
-          activeLessonId = item.id;
-          renderAll();
-          closeDrawer();
-        });
-        list.appendChild(row);
-      });
-
-      wrap.append(trig, list);
-      return wrap;
-    }
-
-    function renderDrawer() {
-      drawerBody.innerHTML = "";
-
-      const topMenus = [
-        { label: "🏠 Beranda", mode: "access", pill: "" },
-        { label: "▶ Cara Akses Template", mode: "access", pill: "WAJIB" },
-        { label: "📩 Request Tools Disini", url: "mailto:hadevisual32@gmail.com?subject=Request%20Tools%20Hade%20Visual", pill: "" },
-        { label: "👥 Cuan Bareng (Affiliate)", url: DRIVE_CONFIG.masterFolder, pill: "" },
-        { label: "🛠 Solusi Dari Kendala kamu", mode: "access", pill: "" },
-        { label: "🔍 Bingung pilih materi?", id: "FEED-01", pill: "" }
-      ];
-
-      topMenus.forEach((m) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `nav-item ${m.mode === viewMode && !m.id ? "active" : ""}`;
-        btn.innerHTML = `<span>${m.label}</span>${m.pill ? `<span class="pill-wajib">${m.pill}</span>` : ""}`;
-        btn.addEventListener("click", () => {
-          if (m.url) {
-            window.open(m.url, "_blank", "noopener");
-          } else if (m.id) {
-            viewMode = "lesson";
-            activeLessonId = m.id;
-          } else {
-            viewMode = m.mode;
-          }
-          renderAll();
-          closeDrawer();
-        });
-        drawerBody.appendChild(btn);
-      });
-
-      drawerBody.appendChild(buildAccordion("1", "Materi Utama — HD Feed", feedLessons, { defaultOpen: true }));
-
-      const motionBox = document.createElement("div");
-      motionBox.className = "acc highlight";
-      motionBox.innerHTML = `
-        <button type="button" class="acc-trigger" onclick="window.open('${DRIVE_CONFIG.masterFolder}','_blank','noopener')">
-          <span class="acc-left">
-            <span class="acc-num">🎬</span>
-            <span class="acc-title">Folder Drive Utama</span>
-          </span>
-          <span class="acc-meta"><span class="pill-open">SUDAH DIBUKA</span><span>›</span></span>
-        </button>
-      `;
-      drawerBody.appendChild(motionBox);
-
-      drawerBody.appendChild(buildAccordion("2", "Trend Visual — HD Story", storyLessons));
-
-      const bonusLabel = document.createElement("div");
-      bonusLabel.className = "group-label";
-      bonusLabel.textContent = "Materi Bonus & Panduan";
-      drawerBody.appendChild(bonusLabel);
-
-      drawerBody.appendChild(buildAccordion("3", "Cara Cuan Produk Digital", feedLessons.slice(0, 5)));
-      drawerBody.appendChild(buildAccordion("4", "Alternatif Generate Video", storyLessons.slice(0, 4)));
-    }
-
-    function renderAccessView() {
-      const embedUrl = deviceTab === "hp"
-        ? `https://www.youtube.com/embed/videoseries?list=PLPJU02s2PZ7O3PTpUVlxEHdrK6_a3uZcK`
-        : `https://www.youtube.com/embed/videoseries?list=PLPJU02s2PZ7NlCZx9fyxPI32QIhuF-27_`;
-
-      contentArea.innerHTML = `
-        <button class="back-link" type="button" id="toFirstLesson">‹ Mulai Materi 01</button>
-        <div class="kicker">Panduan</div>
-        <h1>Cara Akses Arsip Hade Visual</h1>
-        <p class="subtitle">Pilih sesuai perangkat yang Anda pakai. Pratinjau memakai playlist YouTube dan berkas utama terhubung ke Google Drive.</p>
-
-        <div class="segmented">
-          <button type="button" class="seg-btn ${deviceTab === "hp" ? "active" : ""}" data-dev="hp">📱 Versi HP</button>
-          <button type="button" class="seg-btn ${deviceTab === "pc" ? "active" : ""}" data-dev="pc">💻 Versi PC</button>
-        </div>
-
-        <div class="player-wrap">
-          <div class="player-box ${deviceTab === "hp" ? "portrait" : ""}">
-            <iframe src="${embedUrl}" title="Preview Hade Visual" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <div class="block">
-          <h3>Cara pakai berikutnya</h3>
-          <p>Pilih materi di menu kiri, cek pratinjau videonya, lalu buka folder Google Drive untuk mengunduh file PowerPoint.</p>
-        </div>
-
-        <div class="block">
-          <h3>Link folder utama Google Drive</h3>
-          <p>Salin tautan di bawah ini setelah Anda menaruh seluruh paket template di penyimpanan 400 GB.</p>
-          <div class="copy-box">
-            <code id="driveCode">${DRIVE_CONFIG.masterFolder}</code>
-            <button type="button" class="copy-btn" id="copyDriveBtn">Salin</button>
-          </div>
-        </div>
-
-        <div class="footer-actions">
-          <button type="button" class="btn-done" id="openDriveBtn">Buka Google Drive</button>
-          <button type="button" class="btn-next" id="startCatalogBtn">Lanjut ke HD FEED 01 ›</button>
-        </div>
-      `;
-
-      contentArea.querySelectorAll(".seg-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          deviceTab = b.dataset.dev;
-          renderAccessView();
-        });
-      });
-
-      document.getElementById("copyDriveBtn").addEventListener("click", (e) => {
-        navigator.clipboard?.writeText(DRIVE_CONFIG.masterFolder);
-        e.target.textContent = "Tersalin";
-        setTimeout(() => (e.target.textContent = "Salin"), 1400);
-      });
-
-      document.getElementById("openDriveBtn").addEventListener("click", () => {
-        window.open(DRIVE_CONFIG.masterFolder, "_blank", "noopener");
-      });
-
-      const goLesson = () => {
-        viewMode = "lesson";
-        activeLessonId = ALL_LESSONS[0].id;
-        renderAll();
-      };
-      document.getElementById("toFirstLesson").addEventListener("click", goLesson);
-      document.getElementById("startCatalogBtn").addEventListener("click", goLesson);
-    }
-
-    function renderLessonView() {
-      const idx = ALL_LESSONS.findIndex((x) => x.id === activeLessonId);
-      const item = ALL_LESSONS[idx] || ALL_LESSONS[0];
-      const isDone = doneSet.has(item.id);
-      const nextItem = ALL_LESSONS[(idx + 1) % ALL_LESSONS.length];
-
-      contentArea.innerHTML = `
-        <button class="back-link" type="button" id="backAccessBtn">‹ ${item.groupLabel}</button>
-        <div class="kicker">Materi ${idx + 1} / ${ALL_LESSONS.length}</div>
-        <h1>${item.title}</h1>
-        <p class="subtitle">${item.subtitle}</p>
-
-        <div class="chips">
-          ${item.tags.map((t) => `<span class="chip">${t}</span>`).join("")}
-        </div>
-
-        <div class="player-wrap">
-          <div class="player-box">
-            <iframe src="https://www.youtube.com/embed/${item.videoId}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <button type="button" class="helper-bar" id="openItemDrive">Buka Berkas ${item.title} di Google Drive ↗</button>
-
-        <div class="footer-actions">
-          <button type="button" class="btn-done ${isDone ? "is-done" : ""}" id="toggleDoneBtn">
-            ${isDone ? "✓ Selesai" : "Tandai selesai"}
-          </button>
-          <button type="button" class="btn-next" id="nextLessonBtn">Lanjut ›</button>
-        </div>
-      `;
-
-      document.getElementById("backAccessBtn").addEventListener("click", () => {
-        viewMode = "access";
-        renderAll();
-      });
-
-      document.getElementById("openItemDrive").addEventListener("click", () => {
-        window.open(item.driveUrl, "_blank", "noopener");
-      });
-
-      document.getElementById("toggleDoneBtn").addEventListener("click", () => {
-        if (doneSet.has(item.id)) doneSet.delete(item.id);
-        else doneSet.add(item.id);
-        saveDone();
-        renderAll();
-      });
-
-      document.getElementById("nextLessonBtn").addEventListener("click", () => {
-        activeLessonId = nextItem.id;
-        renderAll();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    function renderAll() {
-      updateProgress();
-      renderDrawer();
-      if (viewMode === "access") renderAccessView();
-      else renderLessonView();
-    }
-
-    renderAll();
+    renderCatalog("all");
   </script>
 </body>
 </html>
